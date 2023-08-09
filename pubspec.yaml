@@ -1,0 +1,27 @@
+name: baidu_ocr_plugin
+description: BaiduOCR SDK for Flutter. This package aims to support different Flutter targets by relying on the many platforms supported by BaiduOCR with native SDKs.
+repository: https://github.com/yanhao98/baidu_ocr_plugin
+version: 2.0.2
+
+environment:
+  sdk: ">=2.15.0 <3.0.0"
+  flutter: ">=2.5.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^2.0.1
+  flutter_test:
+    sdk: flutter
+  pigeon: ^4.2.14
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: ren.yanhao.baidu_ocr_plugin
+        pluginClass: BaiduOcrPlugin
+      ios:
+        pluginClass: BaiduOcrPlugin
