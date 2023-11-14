@@ -12,12 +12,13 @@ import com.baidu.ocr.sdk.OnResultListener;
 import com.baidu.ocr.sdk.exception.OCRError;
 import com.baidu.ocr.sdk.model.AccessToken;
 import com.baidu.ocr.ui.camera.CameraActivity;
+import com.baidu.ocr.ui.camera.CameraNativeHelper;
 
 public class OcrHostApiImpl implements Pigeon.OcrHostApi {
     private final Context context;
     private Activity activity;
     private final Pigeon.RecognizeListenerFlutterApi flutterApi;
-//    private boolean hasCameraNativeInitialized = false;
+    private boolean hasCameraNativeInitialized = false;
 
     public OcrHostApiImpl(Context context, Pigeon.RecognizeListenerFlutterApi flutterApi) {
         this.context = context;
@@ -28,7 +29,7 @@ public class OcrHostApiImpl implements Pigeon.OcrHostApi {
         this.activity = activity;
     }
 
-    /*
+/*
     @Override
     public void initCameraNative() {
         BaiduOcrPlugin.log("initCameraNative, hasCameraNativeInitialized: " + hasCameraNativeInitialized);
@@ -61,7 +62,7 @@ public class OcrHostApiImpl implements Pigeon.OcrHostApi {
     }*/
 
 
-    @Override
+
     public void releaseCameraNative() {
         BaiduOcrPlugin.log("releaseCameraNative, hasCameraNativeInitialized: " + hasCameraNativeInitialized);
         if (!hasCameraNativeInitialized) {

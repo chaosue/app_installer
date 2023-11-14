@@ -43,9 +43,9 @@ class BaiduOcrPlugin {
   }
 
   /// 释放Android端本地质量控制模型。
-  /*void releaseCameraNative() {
+  void releaseCameraNative() {
     _hostApi.releaseCameraNative();
-  }*/
+  }
 
   /// 初始化Android端本地质量控制模型。
   /*void initCameraNative() {
