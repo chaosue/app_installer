@@ -60,7 +60,7 @@ public class OcrHostApiImpl implements Pigeon.OcrHostApi {
                 });
     }*/
 
-    /*
+
     @Override
     public void releaseCameraNative() {
         BaiduOcrPlugin.log("releaseCameraNative, hasCameraNativeInitialized: " + hasCameraNativeInitialized);
@@ -69,7 +69,7 @@ public class OcrHostApiImpl implements Pigeon.OcrHostApi {
         }
         hasCameraNativeInitialized = false;
         CameraNativeHelper.release();
-    }*/
+    }
 
     @Override
     public void initAccessTokenWithAkSk(@NonNull Pigeon.InitWithAkSkRequestData request, Pigeon.Result<Pigeon.InitResponseData> result) {
