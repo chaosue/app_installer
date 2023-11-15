@@ -248,6 +248,7 @@ public class CameraView extends FrameLayout {
         }
         // 扫描成功阻止多余的操作
         if (cameraControl.getAbortingScan().get()) {
+            CameraNativeHelper.release();
             return 0;
         }
 
