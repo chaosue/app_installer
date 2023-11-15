@@ -200,6 +200,7 @@ public class CameraActivity extends Activity {
         if (maskType == MaskView.MASK_TYPE_ID_CARD_FRONT || maskType == MaskView.MASK_TYPE_ID_CARD_BACK) {
             if (isNativeEnable && !isNativeManual) {
                 initNative(token);
+                BaiduOcrPlugin.log(token);
             }
         }
         cameraView.setEnableScan(isNativeEnable);
