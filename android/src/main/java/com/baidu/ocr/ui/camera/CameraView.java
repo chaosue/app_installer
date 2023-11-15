@@ -11,7 +11,6 @@ import com.baidu.idcardquality.IDcardQualityProcess;
 import ren.yanhao.baidu_ocr_plugin.R;
 import com.baidu.ocr.ui.util.DimensionUtil;
 import com.baidu.ocr.ui.util.ImageUtil;
-import com.baidu.ocr.ui.camera.CameraNativeHelper;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -244,7 +243,6 @@ public class CameraView extends FrameLayout {
 
     private int detect(byte[] data, final int rotation) {
         if (initNativeStatus != NATIVE_AUTH_INIT_SUCCESS) {
-            CameraNativeHelper.release();
             showTipMessage(initNativeStatus);
             return 1;
         }

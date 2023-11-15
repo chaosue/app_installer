@@ -127,12 +127,16 @@ public class CameraActivity extends Activity {
     @Override
     protected void onStop() {
         super.onStop();
-
+        // 释放内存资源
+        CameraNativeHelper.release();
+        BaiduOcrPlugin.log("onStop");
     }
 
     @Override
     protected void onPause() {
         super.onPause();
+        // 释放内存资源
+        BaiduOcrPlugin.log("onPause");
         cameraView.stop();
     }
 
@@ -140,6 +144,7 @@ public class CameraActivity extends Activity {
     protected void onResume() {
         super.onResume();
         cameraView.start();
+        BaiduOcrPlugin.log("onResume");
     }
 
     private void initParams() {
@@ -515,6 +520,7 @@ public class CameraActivity extends Activity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        BaiduOcrPlugin.log("onDestroy");
         this.doClear();
     }
 }
