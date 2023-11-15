@@ -32,6 +32,7 @@ import com.baidu.ocr.ui.crop.FrameOverlayView;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import com.baidu.ocr.ui.camera.CameraNativeHelper;
 
 import ren.yanhao.baidu_ocr_plugin.BaiduOcrPlugin;
 import ren.yanhao.baidu_ocr_plugin.R;
