@@ -3,6 +3,8 @@
  */
 package com.baidu.idcardquality;
 
+import ren.yanhao.baidu_ocr_plugin.BaiduOcrPlugin;
+
 import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 
