@@ -113,6 +113,7 @@ public class IDcardQualityProcess {
 
     public void releaseModel() {
         this.idcardQualityRelease();
+        BaiduOcrPlugin.log("releaseModel");
     }
 
     static {

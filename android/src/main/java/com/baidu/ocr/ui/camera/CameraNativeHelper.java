@@ -60,5 +60,6 @@ public class CameraNativeHelper {
 
     public static void release() {
         IDcardQualityProcess.getInstance().releaseModel();
+        BaiduOcrPlugin.log("release");
     }
 }
