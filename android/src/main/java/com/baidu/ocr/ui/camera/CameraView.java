@@ -243,12 +243,12 @@ public class CameraView extends FrameLayout {
 
     private int detect(byte[] data, final int rotation) {
         if (initNativeStatus != NATIVE_AUTH_INIT_SUCCESS) {
+            CameraNativeHelper.release();
             showTipMessage(initNativeStatus);
             return 1;
         }
         // 扫描成功阻止多余的操作
         if (cameraControl.getAbortingScan().get()) {
-            CameraNativeHelper.release();
             return 0;
         }
 
