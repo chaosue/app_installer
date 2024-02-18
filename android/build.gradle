@@ -1,4 +1,4 @@
-group 'ren.yanhao.baidu_ocr_plugin'
+group 'com.veigit.prop.baidu_ocr_plugin'
 version '1.0'
 
 buildscript {

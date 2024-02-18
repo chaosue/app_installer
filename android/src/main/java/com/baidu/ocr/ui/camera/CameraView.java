@@ -8,7 +8,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 
 import com.baidu.idcardquality.IDcardQualityProcess;
-import ren.yanhao.baidu_ocr_plugin.R;
+import com.veigit.prop.baidu_ocr_plugin.R;
 import com.baidu.ocr.ui.util.DimensionUtil;
 import com.baidu.ocr.ui.util.ImageUtil;
 

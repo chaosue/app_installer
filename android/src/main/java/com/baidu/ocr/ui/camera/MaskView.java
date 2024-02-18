@@ -5,7 +5,7 @@ package com.baidu.ocr.ui.camera;
 
 import java.io.File;
 
-import ren.yanhao.baidu_ocr_plugin.R;
+import com.veigit.prop.baidu_ocr_plugin.R;
 
 import android.content.Context;
 import android.graphics.Canvas;

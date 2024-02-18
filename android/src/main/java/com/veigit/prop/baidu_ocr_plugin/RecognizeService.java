@@ -1,4 +1,4 @@
-package ren.yanhao.baidu_ocr_plugin;
+package com.veigit.prop.baidu_ocr_plugin;
 
 import android.content.Context;
 

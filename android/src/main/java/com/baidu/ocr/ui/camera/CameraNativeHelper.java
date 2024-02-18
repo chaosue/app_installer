@@ -7,7 +7,7 @@ import android.content.Context;
 
 import com.baidu.idcardquality.IDcardQualityProcess;
 
-import ren.yanhao.baidu_ocr_plugin.BaiduOcrPlugin;
+import com.veigit.prop.baidu_ocr_plugin.BaiduOcrPlugin;
 
 /**
  * Created by ruanshimin on 2018/1/23.

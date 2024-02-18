@@ -1,4 +1,4 @@
-package ren.yanhao.baidu_ocr_plugin_example;
+package com.veigit.prop.baidu_ocr_plugin_example;
 
 import io.flutter.embedding.android.FlutterActivity;
 

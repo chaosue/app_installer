@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2017 Baidu, Inc. All Rights Reserved.
  */
-package ren.yanhao.baidu_ocr_plugin;
+package com.veigit.prop.baidu_ocr_plugin;
 
 import android.content.Context;
 

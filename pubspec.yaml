@@ -21,7 +21,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: ren.yanhao.baidu_ocr_plugin
+        package: com.veigit.prop.baidu_ocr_plugin
         pluginClass: BaiduOcrPlugin
       ios:
         pluginClass: BaiduOcrPlugin

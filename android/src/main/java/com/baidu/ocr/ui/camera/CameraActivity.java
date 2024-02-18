@@ -34,8 +34,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import com.baidu.ocr.ui.camera.CameraNativeHelper;
 
-import ren.yanhao.baidu_ocr_plugin.BaiduOcrPlugin;
-import ren.yanhao.baidu_ocr_plugin.R;
+import com.veigit.prop.baidu_ocr_plugin.BaiduOcrPlugin;
+import com.veigit.prop.baidu_ocr_plugin.R;
 
 public class CameraActivity extends Activity {
 
