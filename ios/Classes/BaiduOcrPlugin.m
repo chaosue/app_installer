@@ -100,6 +100,7 @@ void (^_failHandler)(NSError *);
 
 // 通知Flutter端初始化结果。
 - (void)notifyInitData:(void (^ _Nonnull)(InitResponseData *, FlutterError *))completion {
+#if !TARGET_IPHONE_SIMULATOR
     [[AipOcrService shardService] getTokenSuccessHandler:^(NSString *token) {
         InitResponseData *data = [InitResponseData makeWithIsSuccess:@YES accessToken:token ocrError:nil];
         completion(data, nil);
@@ -108,14 +109,18 @@ void (^_failHandler)(NSError *);
         InitResponseData *data = [InitResponseData makeWithIsSuccess:@NO accessToken:nil ocrError:ocrError];
         completion(data, nil);
     }];
+#endif
 }
 
 - (void)initAccessTokenWithAkSkRequest:(nonnull InitWithAkSkRequestData *)request completion:(nonnull void (^)(InitResponseData *_Nullable, FlutterError *_Nullable))completion {
+#if !TARGET_IPHONE_SIMULATOR
     [[AipOcrService shardService] authWithAK:request.ak andSK:request.sk];
     [self notifyInitData:completion];
+#endif
 }
 
 - (void)initAccessTokenWithCompletion:(void (^)(InitResponseData *, FlutterError *))completion {
+#if !TARGET_IPHONE_SIMULATOR
     NSString *licenseFile = [[NSBundle mainBundle] pathForResource:@"aip" ofType:@"license"];
     NSData *licenseFileData = [NSData dataWithContentsOfFile:licenseFile];
     if (!licenseFileData) {
@@ -127,9 +132,11 @@ void (^_failHandler)(NSError *);
         [[AipOcrService shardService] authWithLicenseFileData:licenseFileData];
         [self notifyInitData:completion];
     }
+#endif
 }
 
 - (void)recognizeCustomBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     NSDictionary *options = @{@"templateSign": @"123"};
 
     if (bytes != nil) {
@@ -146,11 +153,13 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 
 // 银行卡正面拍照识别
 - (void)recognizeBankCardBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -163,10 +172,12 @@ void (^_failHandler)(NSError *);
         [[AipOcrService shardService] detectBankCardFromImage:image successHandler:_successHandler failHandler:_failHandler];
     }]; // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 /// 身份证背面扫描识别。
 - (void)recognizeIdCardBackNativeWithError:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     UIViewController *vc = [AipCaptureCardVC ViewControllerWithCardType:CardTypeLocalIdCardBack andImageHandler:^(UIImage *image) {
         [self notifyFlutterOfStart:image];
         [[AipOcrService shardService] detectIdCardBackFromImage:image withOptions:nil successHandler:_successHandler failHandler:_failHandler];
@@ -174,10 +185,12 @@ void (^_failHandler)(NSError *);
 
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 /// 身份证正面扫描识别。
 - (void)recognizeIdCardFrontNativeWithError:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     UIViewController *vc = [AipCaptureCardVC ViewControllerWithCardType:CardTypeLocalIdCardFont andImageHandler:^(UIImage *image) {
         [self notifyFlutterOfStart:image];
         // 不准
@@ -188,10 +201,12 @@ void (^_failHandler)(NSError *);
 
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 // 通用文字识别
 - (void)recognizeGeneralBasicBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     NSDictionary *options = @{@"language_type": @"CHN_ENG", @"detect_direction": @"true"};
 
     if (bytes != nil) {
@@ -206,9 +221,11 @@ void (^_failHandler)(NSError *);
         [[AipOcrService shardService] detectTextBasicFromImage:image withOptions:options successHandler:_successHandler failHandler:_failHandler];
     }];
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeAccurateBasicBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     NSDictionary *options = @{@"language_type": @"CHN_ENG", @"detect_direction": @"true"};
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
@@ -222,9 +239,11 @@ void (^_failHandler)(NSError *);
         [[AipOcrService shardService] detectTextAccurateBasicFromImage:image withOptions:options successHandler:_successHandler failHandler:_failHandler];
     }];
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeGeneralBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     NSDictionary *options = @{@"language_type": @"CHN_ENG", @"detect_direction": @"true"};
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
@@ -238,9 +257,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeAccurateBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     NSDictionary *options = @{@"language_type": @"CHN_ENG", @"detect_direction": @"true"};
 
     if (bytes != nil) {
@@ -256,9 +277,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeGeneralEnhancedBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     NSDictionary *options = @{@"language_type": @"CHN_ENG", @"detect_direction": @"true"};
 
     if (bytes != nil) {
@@ -273,9 +296,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeWebimageBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -288,9 +313,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeDrivingLicenseBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -303,9 +330,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeVehicleLicenseBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     NSDictionary *options = @{@"vehicle_license_side": @"front"};
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
@@ -319,9 +348,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeBusinessLicenseBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -334,9 +365,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeReceiptBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -349,9 +382,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeVatInvoiceBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -364,9 +399,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeTaxireceiptBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -379,9 +416,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeLicensePlateBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -394,9 +433,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeVincodeBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -409,9 +450,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeTrainticketBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -424,9 +467,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeNumbersBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -439,9 +484,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizeQrcodeBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -454,9 +501,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recoginzeTripTicketBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -469,9 +518,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recoginzeVihickleSellInvoiceBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -484,9 +535,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recoginzeVihickleCertificateBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -499,9 +552,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recoginzeExampleDocBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -514,9 +569,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recoginzeWrittenTextBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -529,9 +586,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recognizePassportBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -544,9 +603,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recoginzeHuKouPageBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -559,9 +620,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recoginzeNormalMachineInvoiceBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -574,9 +637,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recoginzeweightnoteBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -589,9 +654,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recoginzemedicaldetailBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -605,9 +672,11 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 - (void)recoginzeonlinetaxiitineraryBytes:(FlutterStandardTypedData *)bytes error:(FlutterError **)error {
+#if !TARGET_IPHONE_SIMULATOR
     if (bytes != nil) {
         UIImage *image = [UIImage imageWithData:bytes.data];
         [self notifyFlutterOfStart:image];
@@ -621,6 +690,7 @@ void (^_failHandler)(NSError *);
     }];
     // 打开拍照
     [self presentViewController:vc];
+#endif
 }
 
 
