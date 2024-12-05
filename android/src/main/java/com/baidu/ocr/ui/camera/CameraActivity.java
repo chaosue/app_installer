@@ -32,6 +32,7 @@ import com.baidu.ocr.ui.crop.FrameOverlayView;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+
 import com.baidu.ocr.ui.camera.CameraNativeHelper;
 
 import com.veigit.prop.baidu_ocr_plugin.BaiduOcrPlugin;
@@ -76,7 +77,7 @@ public class CameraActivity extends Activity {
         @Override
         public boolean onRequestPermission() {
             ActivityCompat.requestPermissions(CameraActivity.this,
-                    new String[] {Manifest.permission.CAMERA},
+                    new String[]{Manifest.permission.CAMERA},
                     PERMISSIONS_REQUEST_CAMERA);
             return false;
         }
@@ -213,11 +214,11 @@ public class CameraActivity extends Activity {
         BaiduOcrPlugin.loge("initNative in CameraActivity");
         CameraNativeHelper.init(CameraActivity.this, token,
                 new CameraNativeHelper.CameraNativeInitCallback() {
-            @Override
-            public void onError(int errorCode, Throwable e) {
-                cameraView.setInitNativeStatus(errorCode);
-            }
-        });
+                    @Override
+                    public void onError(int errorCode, Throwable e) {
+                        cameraView.setInitNativeStatus(errorCode);
+                    }
+                });
     }
 
     private void showTakePicture() {
@@ -257,15 +258,19 @@ public class CameraActivity extends Activity {
     private View.OnClickListener albumButtonOnClickListener = new View.OnClickListener() {
         @Override
         public void onClick(View v) {
-
-            if (ActivityCompat.checkSelfPermission(getApplicationContext(), Manifest.permission.READ_EXTERNAL_STORAGE)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                    ActivityCompat.checkSelfPermission(getApplicationContext(), Manifest.permission.READ_MEDIA_IMAGES)
+                            != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(CameraActivity.this,
+                        new String[]{Manifest.permission.READ_MEDIA_IMAGES},
+                        100);
+                return;
+            } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && ActivityCompat.checkSelfPermission(getApplicationContext(), Manifest.permission.READ_EXTERNAL_STORAGE)
                     != PackageManager.PERMISSION_GRANTED) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-                    ActivityCompat.requestPermissions(CameraActivity.this,
-                            new String[] {Manifest.permission.READ_EXTERNAL_STORAGE},
-                            PERMISSIONS_EXTERNAL_STORAGE);
-                    return;
-                }
+                ActivityCompat.requestPermissions(CameraActivity.this,
+                        new String[]{Manifest.permission.READ_EXTERNAL_STORAGE},
+                        PERMISSIONS_EXTERNAL_STORAGE);
+                return;
             }
             Intent intent = new Intent(Intent.ACTION_PICK);
             intent.setType("image/*");
@@ -508,7 +513,6 @@ public class CameraActivity extends Activity {
 
     /**
      * 做一些收尾工作
-     *
      */
     private void doClear() {
         BaiduOcrPlugin.log("doClear, isNativeEnable: " + isNativeEnable + ", isNativeManual: " + isNativeManual);
