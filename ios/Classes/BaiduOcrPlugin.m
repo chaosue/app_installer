@@ -55,7 +55,7 @@ void (^_failHandler)(NSError *);
 }
 
 - (void)presentViewController:(UIViewController *)vc {
-    UIViewController *viewController = [UIApplication sharedApplication].delegate.window.rootViewController;
+    UIViewController *viewController = [self findVisibleViewController];
 //    vc.modalPresentationStyle = UIModalPresentationFullScreen;
     [viewController presentViewController:vc animated:YES completion:nil];
 }
@@ -63,8 +63,52 @@ void (^_failHandler)(NSError *);
 - (void)dismissView {
     dispatch_async(dispatch_get_main_queue(), ^{
         // 关闭拍照
-        [[UIApplication sharedApplication].delegate.window.rootViewController dismissViewControllerAnimated:YES completion:nil];
+        UIViewController *viewController = [self findVisibleViewController];
+        [viewController dismissViewControllerAnimated:YES completion:nil];
     });
+}
+
+// 按照iOS UISceneDelegate规范查找可见的视图控制器
+- (UIViewController *)findVisibleViewController {
+    // iOS 13+ 优先使用SceneDelegate管理的窗口
+    UIViewController *rootViewController = nil;
+    
+    if (@available(iOS 13.0, *)) {
+        // 尝试从当前UIScene获取前景窗口
+        for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
+            if ([scene isKindOfClass:[UIWindowScene class]] && scene.activationState == UISceneActivationStateForegroundActive) {
+                UIWindowScene *windowScene = (UIWindowScene *)scene;
+                for (UIWindow *window in windowScene.windows) {
+                    if (window.isKeyWindow) {
+                        rootViewController = window.rootViewController;
+                        break;
+                    }
+                }
+                if (rootViewController) break;
+            }
+        }
+    }
+    
+    // 如果没有找到SceneDelegate管理的窗口，回退到传统方式
+    if (!rootViewController) {
+        rootViewController = [UIApplication sharedApplication].delegate.window.rootViewController;
+    }
+    
+    // 查找当前可见的视图控制器
+    return [self getVisibleViewControllerFrom:rootViewController];
+}
+
+// 递归查找当前可见的视图控制器
+- (UIViewController *)getVisibleViewControllerFrom:(UIViewController *)vc {
+    if ([vc isKindOfClass:[UINavigationController class]]) {
+        return [self getVisibleViewControllerFrom:[(UINavigationController *)vc visibleViewController]];
+    } else if ([vc isKindOfClass:[UITabBarController class]]) {
+        return [self getVisibleViewControllerFrom:[(UITabBarController *)vc selectedViewController]];
+    } else if (vc.presentedViewController) {
+        return [self getVisibleViewControllerFrom:vc.presentedViewController];
+    } else {
+        return vc;
+    };
 }
 
 // 字典转json
