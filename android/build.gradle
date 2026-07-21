@@ -37,7 +37,7 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
-
+    
     namespace 'com.veigit.prop.baidu_ocr_plugin'
     defaultConfig {
         minSdkVersion 16
